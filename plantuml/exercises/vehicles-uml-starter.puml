@@ -22,8 +22,27 @@ interface Chargeable {
   + charge() : void
 }
 
-' TODO: add "abstract class Vehicle", "class Car", and "class ElectricCar"
-'       (with their fields and methods), then add the arrows between all four
-'       types.
+abstract class Vehicle {
+  # make : String
+  + maxSpeed() : int {abstract}
+}
+
+class Car {
+  + maxSpeed() : int
+}
+
+class ElectricCar {
+  - batteryLevel : int
+  + maxSpeed() : int
+  + charge() : void
+}
+
+' Car extends Vehicle, and ElectricCar extends Car: generalization (solid line,
+' hollow triangle). Putting the parent on the left keeps it on top.
+Vehicle <|-- Car
+Car <|-- ElectricCar
+
+' ElectricCar implements Chargeable: realization (dashed line, hollow triangle).
+Chargeable <|.. ElectricCar
 
 @enduml
